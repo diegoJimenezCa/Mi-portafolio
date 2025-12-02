@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Proyectos</title>
+
+    <style>
+        /* BODY Y FONDO */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #7FD1B9; /* Azul pistache */
+        }
+
+        /* HEADER */
+        header {
+            background: #1e7f5e; /* Verde-azulado oscuro para contraste */
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        /* CONTENEDOR */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* GRID DE PROYECTOS */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        /* CADA PROYECTO */
+        .proyecto {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .proyecto:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+
+        .proyecto img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .contenido {
+            padding: 15px;
+        }
+
+        .contenido h3 {
+            margin: 0 0 10px;
+            color: #1e7f5e; /* Título con color de header */
+        }
+
+        .contenido p {
+            color: #333;
+        }
+
+        /* BOTÓN VER PROYECTO */
+        .contenido a {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 10px 15px;
+            background: #1e7f5e;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .contenido a:hover {
+            background: #145d46; /* Oscurece al pasar el mouse */
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #1e7f5e;
+            color: white;
+            margin-top: 40px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* MODAL */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background: rgba(0,0,0,0.8);
+        }
+
+        .modal-content {
+            margin: 5% auto;
+            display: block;
+            max-width: 90%;
+            max-height: 80%;
+            border-radius: 10px;
+        }
+
+        .close {
+            position: absolute;
+            top: 20px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #bbb;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Mis Proyectos</h1>
+    <p>Alexis Perez Perez & Diego Jimenez Cadena</p>
+</header>
+
+<div class="container">
+    <div class="grid">
+
+        <!-- PROYECTOS 1-12 -->
+        <div class="proyecto">
+            <img src="proyecto1.jpg" alt="Proyecto 1">
+            <div class="contenido">
+                <h3>Proyecto 1</h3>
+                <p>Hackaton.</p>
+                <a onclick="openModal('proyecto1.jpg')">Ver proyecto</a>
+            </div>
+        </div>
+
+        <div class="proyecto">
+            <img src="proyecto2.jpg" alt="Proyecto 1">
+            <div class="contenido">
+                <h3>Proyecto 1</h3>
+                <p>Hackaton.</p>
+                <a onclick="openModal('proyecto2.jpg')">Ver proyecto</a>
+            </div>
+        </div>
+
+        <div class="proyecto">
+            <img src="proyecto3.jpg" alt="Proyecto 3">
+            <div class="contenido">
+                <h3>Proyecto 2</h3>
+                <p>Herbolario.</p>
+                <a onclick="openModal('proyecto3.jpg')">Ver proyecto</a>
+            </div>
+        </div>
+
+        <div class="proyecto">
+            <img src="proyecto4.jpg" alt="Proyecto 4">
+            <div class="contenido">
+                <h3>Proyecto 3</h3>
+                <p>Mansion del terror.</p>
+                <a onclick="openModal('proyecto4.jpg')">Ver proyecto</a>
+            </div>
+        </div>
+
+        <div class="proyecto">
+            <img src="proyecto5.jpg" alt="Proyecto 5">
+            <div class="contenido">
+                <h3>Proyecto 4</h3>
+                <p>Negocio.</p>
+                <a onclick="openModal('proyecto5.jpg')">Ver proyecto</a>
+            </div>
+        </div>
+
+        <div class="proyecto">
+            <img src="proyecto6.jpg" alt="Proyecto 6">
+            <div class="contenido">
+                <h3>Proyecto 4</h3>
+                <p>Halloween.</p>
+                <a onclick="openModal('proyecto6.jpg')">Ver proyecto</a>
+            </div>
+        </div>
+
+        <div class="proyecto">
+            <img src="proyecto7.jpg" alt="Proyecto 7">
+            <div class="contenido">
+                <h3>Proyecto 5</h3>
+                <p>Code fusion.</p>
+                <a onclick="openModal('proyecto7.jpg')">Ver proyecto</a>
+            </div>
+        </div>
+
+        <div class="proyecto">
+            <img src="proyecto8.jpg" alt="Proyecto 8">
+            <div class="contenido">
+                <h3>Proyecto 5</h3>
+                <p>code fusion.</p>
+                <a onclick="openModal('proyecto8.jpg')">Ver proyecto</a>
+            </div>
+        </div>
+
+        <div class="proyecto">
+            <img src="proyecto19.jpg" alt="Proyecto 9">
+            <div class="contenido">
+                <h3>Proyecto 6</h3>
+                <p>Contextos empresariales.</p>
+                <a onclick="openModal('proyecto9.jpg')">Ver proyecto</a>
+            </div>
+        </div>
+
+        <div class="proyecto">
+            <img src="proyecto10.jpg" alt="Proyecto 10">
+            <div class="contenido">
+                <h3>Proyecto 7</h3>
+                <p>Contextos empresariales.</p>
+                <a onclick="openModal('proyecto10.jpg')">Ver proyecto</a>
+            </div>
+        </div>
+
+        <div class="proyecto">
+            <img src="proyecto11.jpg" alt="Proyecto 11">
+            <div class="contenido">
+                <h3>Proyecto 8</h3>
+                <p>Video promocional.</p>
+                <a onclick="openModal('proyecto11.jpg')">Ver proyecto</a>
+            </div>
+        </div>
+
+        <div class="proyecto">
+            <img src="proyecto12.jpg" alt="Proyecto 12">
+            <div class="contenido">
+                <h3>Proyecto 9</h3>
+                <p>mokscups.</p>
+                <a onclick="openModal('proyecto12.jpg')">Ver proyecto</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    © 2025 - Mi Portafolio
+</footer>
+
+<!-- MODAL -->
+<div id="modal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="modal-img">
+</div>
+
+<script>
+    function openModal(src) {
+        document.getElementById('modal').style.display = 'block';
+        document.getElementById('modal-img').src = src;
+    }
+
+    function closeModal() {
+        document.getElementById('modal').style.display = 'none';
+    }
+
+    // Cerrar modal si se hace clic fuera de la imagen
+    window.onclick = function(event) {
+        const modal = document.getElementById('modal');
+        if(event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+</script>
+
+</body>
+</html>
